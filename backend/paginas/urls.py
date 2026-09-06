@@ -6,4 +6,6 @@ app_name = "paginas"
 
 urlpatterns = [
     path("", views.pagina_inicial, name="inicio"),
+    path("robots.txt", views.RobotsView.as_view(), name="robots"),
+    path("sitemap.xml", views.SitemapView.as_view(), name="sitemap"),
 ]

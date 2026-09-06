@@ -1,5 +1,7 @@
 from django.db import models
 
+from .imagens import reduzir_se_grande
+
 
 class Indicador(models.Model):
     icone = models.CharField(max_length=50, help_text="Nome do ícone Material Symbols, ex: cloud_done")
@@ -34,6 +36,11 @@ class Projeto(models.Model):
 
     def __str__(self):
         return self.titulo
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.imagem:
+            reduzir_se_grande(self.imagem.path)
 
     @property
     def mensagem_de_interesse(self):

@@ -5,3 +5,5 @@ db.sqlite3
 media/
 staticfiles/
 .env
+tailwind/node_modules/
+tailwind/package-lock.json

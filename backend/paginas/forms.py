@@ -10,6 +10,16 @@ CLASSE_CAMPO = (
 
 
 class MensagemContatoForm(forms.ModelForm):
+    """O campo `site` é uma armadilha: fica escondido e só robô preenche."""
+
+    site = forms.CharField(
+        required=False,
+        widget=forms.TextInput(attrs={"tabindex": "-1", "autocomplete": "off", "aria-hidden": "true"}),
+    )
+
+    def parece_robo(self):
+        return bool(self.cleaned_data.get("site"))
+
     class Meta:
         model = MensagemContato
         fields = ["nome", "email", "assunto", "mensagem"]
