@@ -35,6 +35,13 @@ class Projeto(models.Model):
     def __str__(self):
         return self.titulo
 
+    @property
+    def mensagem_de_interesse(self):
+        return (
+            f'Olá, Leandro. Tenho interesse no sistema "{self.titulo}". '
+            "Gostaria de entender como ele se aplica à minha operação."
+        )
+
 
 class Depoimento(models.Model):
     nome = models.CharField(max_length=100)
@@ -55,6 +62,11 @@ class Depoimento(models.Model):
 class Tecnologia(models.Model):
     nome = models.CharField(max_length=50)
     icone = models.CharField(max_length=50, help_text="Nome do ícone Material Symbols, ex: hub")
+    grupo = models.CharField(
+        max_length=30,
+        blank=True,
+        help_text="Agrupa a tecnologia na ficha de stack, ex: Linguagens, Infraestrutura",
+    )
     ordem = models.PositiveIntegerField(default=0)
     ativo = models.BooleanField(default=True)
 
