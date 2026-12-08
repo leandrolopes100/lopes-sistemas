@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 
 from .imagens import reduzir_se_grande
 
@@ -64,6 +65,71 @@ class Depoimento(models.Model):
 
     def __str__(self):
         return self.nome
+
+
+class AvaliacaoQuerySet(models.QuerySet):
+    def publicadas(self):
+        return self.filter(status=Avaliacao.STATUS_APROVADA)
+
+    def resumo(self):
+        return self.aggregate(media=models.Avg("nota"), total=models.Count("id"))
+
+
+class Avaliacao(models.Model):
+    STATUS_PENDENTE = "pendente"
+    STATUS_APROVADA = "aprovada"
+    STATUS_RECUSADA = "recusada"
+    STATUS_ESCOLHAS = [
+        (STATUS_PENDENTE, "Aguardando conferência"),
+        (STATUS_APROVADA, "Publicada"),
+        (STATUS_RECUSADA, "Recusada"),
+    ]
+    NOTA_ESCOLHAS = [(nota, f"{nota} de 5") for nota in range(5, 0, -1)]
+
+    nome = models.CharField(max_length=80)
+    cargo = models.CharField(max_length=80)
+    empresa = models.CharField(max_length=100)
+    projeto = models.ForeignKey(
+        Projeto,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="avaliacoes",
+        verbose_name="sistema utilizado",
+    )
+    nota = models.PositiveSmallIntegerField(choices=NOTA_ESCOLHAS)
+    comentario = models.TextField("comentário", max_length=600)
+    email = models.EmailField("e-mail", help_text="Não aparece no site. Serve para conferir a autoria.")
+    autorizou_publicacao = models.BooleanField("autorizou a publicação", default=False)
+    status = models.CharField(max_length=10, choices=STATUS_ESCOLHAS, default=STATUS_PENDENTE)
+    destaque = models.BooleanField(default=False, help_text="Aparece em tamanho grande na página inicial.")
+    criado_em = models.DateTimeField("enviada em", auto_now_add=True)
+    publicado_em = models.DateTimeField("publicada em", null=True, blank=True)
+
+    objects = AvaliacaoQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["-destaque", "-publicado_em", "-criado_em"]
+        verbose_name = "Avaliação"
+        verbose_name_plural = "Avaliações"
+
+    def __str__(self):
+        return f"{self.nome} — {self.empresa} ({self.nota}/5)"
+
+    def save(self, *args, **kwargs):
+        if self.status == self.STATUS_APROVADA:
+            self.publicado_em = self.publicado_em or timezone.now()
+        else:
+            self.publicado_em = None
+            self.destaque = False
+        super().save(*args, **kwargs)
+
+    @property
+    def estrelas(self):
+        return [indice < self.nota for indice in range(5)]
+
+    @property
+    def assinatura(self):
+        return f"{self.cargo} · {self.empresa}"
 
 
 class Tecnologia(models.Model):

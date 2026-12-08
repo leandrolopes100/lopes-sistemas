@@ -2,13 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --duracao-press: 150ms;
+    --duracao-ui: 200ms;
+}
+
 body { font-family: 'IBM Plex Sans', sans-serif; }
 
 [id] { scroll-margin-top: 96px; }
 
-.hero-texture {
-    background-image: radial-gradient(rgba(243,242,238,0.09) 1px, transparent 1px);
-    background-size: 22px 22px;
+.barra {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.16em;
+    height: 0.82em;
+    border-radius: 9999px;
+    background: #E8560A;
+    transform: rotate(16deg);
+    vertical-align: -0.06em;
+    margin-right: 0.42em;
+}
+
+.titulo-secao {
+    display: flex;
+    align-items: baseline;
+}
+.titulo-secao .barra { transform: rotate(16deg) translateY(0.02em); }
+
+.marcador-passo {
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #B84206;
+    white-space: nowrap;
+}
+.marcador-passo::before {
+    content: '/';
+    color: #E8560A;
+    margin-right: 1px;
 }
 
 .btn-flutuante {
@@ -26,28 +60,101 @@ body { font-family: 'IBM Plex Sans', sans-serif; }
     font-family: 'IBM Plex Sans', sans-serif;
     font-size: 14px;
     font-weight: 500;
-    box-shadow: 0 6px 20px rgba(27,27,24,0.22);
-    transition: transform .2s ease, box-shadow .2s ease;
-}
-.btn-flutuante:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(27,27,24,0.28);
+    box-shadow: 0 6px 20px rgba(15,27,45,0.22);
+    transition: transform var(--duracao-ui) var(--ease-out), box-shadow var(--duracao-ui) var(--ease-out);
 }
 .btn-flutuante .rotulo { display: none; }
 @media (min-width: 640px) { .btn-flutuante .rotulo { display: inline; } }
 
-@media (prefers-reduced-motion: no-preference) {
-    .js-reveal [data-reveal] {
-        opacity: 0;
-        transform: translateY(14px);
-        transition: opacity .7s ease, transform .7s ease;
-    }
-    .js-reveal [data-reveal].is-visible {
-        opacity: 1;
-        transform: translateY(0);
+.faq-texto {
+    opacity: 0;
+    transition: opacity var(--duracao-press) var(--ease-out);
+}
+.faq-aberta .faq-texto {
+    opacity: 1;
+    transition-delay: 80ms;
+}
+
+.campo-com-erro input,
+.campo-com-erro select,
+.campo-com-erro textarea {
+    border-color: #B42318;
+    background-color: #FDECEA;
+}
+
+.seletor-nota {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+.seletor-nota input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+.seletor-nota label {
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 4px;
+    color: #D9DBD4;
+    transition: color var(--duracao-press) var(--ease-out);
+}
+.seletor-nota label svg {
+    display: block;
+    width: 32px;
+    height: 32px;
+}
+.seletor-nota input:checked ~ label { color: #E8560A; }
+.seletor-nota input:focus-visible + label {
+    outline: 2px solid rgba(184,66,6,0.4);
+    outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .seletor-nota:hover input ~ label { color: #D9DBD4; }
+    .seletor-nota:hover label:hover,
+    .seletor-nota:hover label:hover ~ label { color: #F2742F; }
+}
+
+.campo-destacado input,
+.campo-destacado select,
+.campo-destacado textarea {
+    animation: destaque-campo 1200ms var(--ease-out) 400ms backwards;
+}
+
+@keyframes destaque-campo {
+    from { box-shadow: 0 0 0 2px rgba(232,86,10,0.65); }
+    to { box-shadow: 0 0 0 2px rgba(232,86,10,0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-flutuante:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(15,27,45,0.28);
     }
 }
 
-::selection { background: #B6392F; color: #ffffff; }
+@media (prefers-reduced-motion: no-preference) {
+    .mensagem-retorno,
+    .erro-campo {
+        animation: entrada-mensagem 300ms var(--ease-out) both;
+    }
+}
+
+@keyframes entrada-mensagem {
+    from { opacity: 0; transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root .btn-flutuante:hover,
+    :root [class*="active:scale"]:active,
+    :root .group:hover .group-hover\:translate-x-1 {
+        transform: none;
+    }
+    :root .faq-icone { transition-duration: 1ms; }
+}
+
+::selection { background: #0F1B2D; color: #ffffff; }
 
 input:focus, select:focus, textarea:focus { outline: none; }

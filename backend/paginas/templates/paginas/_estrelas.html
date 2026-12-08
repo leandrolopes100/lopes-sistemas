@@ -1,0 +1,1 @@
+<div aria-label="Nota {{ avaliacao.nota }} de 5" class="flex items-center gap-0.5" role="img">{% for cheia in avaliacao.estrelas %}<svg aria-hidden="true" class="{{ tamanho }} {% if cheia %} text-marca {% else %} text-line {% endif %}"><use href="#i-estrela"/></svg>{% endfor %}</div>

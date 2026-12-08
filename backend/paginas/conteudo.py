@@ -2,40 +2,37 @@ PERGUNTAS_FREQUENTES = [
     {
         "pergunta": "Quanto custa um sistema sob medida?",
         "resposta": (
-            "O valor depende do tamanho do projeto, mas é sempre combinado antes de começar — sem taxa "
-            "por usuário e sem cobrança escondida depois de pronto. Você recebe uma proposta fechada logo "
-            "após o diagnóstico inicial."
+            "O valor depende do tamanho do projeto e é combinado antes de começar. Depois do diagnóstico "
+            "você recebe uma proposta com preço fechado. Não existe taxa por usuário nem cobrança extra "
+            "depois que o sistema fica pronto."
         ),
     },
     {
         "pergunta": "Quanto tempo leva para o sistema ficar pronto?",
         "resposta": (
-            "Varia com a complexidade do que você precisa, mas o prazo é definido logo no início e "
-            "combinado com clareza antes de começar o desenvolvimento — sem trâmite de meses parado "
-            "esperando resposta."
+            "Depende do que o sistema precisa fazer. O prazo entra na proposta, junto com o preço, antes "
+            "de eu começar a desenvolver."
         ),
     },
     {
         "pergunta": "Preciso entender de tecnologia para usar o sistema?",
         "resposta": (
-            "Não. Cada tela é pensada para quem opera o negócio no dia a dia, não para quem programa. Se "
-            "surgir qualquer dúvida no uso, o suporte é direto comigo — sem central de atendimento, sem "
-            "protocolo."
+            "Não. As telas são feitas para quem opera o negócio no dia a dia. Se surgir dúvida no uso, "
+            "você fala direto comigo pelo WhatsApp."
         ),
     },
     {
-        "pergunta": "Meu processo é muito específico — você consegue atender?",
+        "pergunta": "Meu processo é muito específico. Você consegue atender?",
         "resposta": (
-            "Esse é justamente o ponto: além dos sistemas prontos, eu desenvolvo soluções adaptadas "
-            "especialmente para o seu modelo de negócio. Se o seu processo não existe em nenhuma "
-            "ferramenta do mercado, eu construo do zero, do jeito que sua operação realmente funciona."
+            "Consigo. Além dos sistemas que já tenho prontos, eu desenvolvo do zero quando o seu "
+            "processo não se encaixa em nenhuma ferramenta do mercado."
         ),
     },
     {
         "pergunta": "E se eu precisar de um ajuste depois que o sistema estiver no ar?",
         "resposta": (
-            "Ajustes fazem parte do pós-entrega. Pequenas mudanças ficam no suporte direto; melhorias "
-            "maiores são orçadas separadamente, sempre combinadas com você antes de qualquer alteração."
+            "Pequenos ajustes entram no suporte. Melhorias maiores são orçadas à parte, e nada é "
+            "alterado sem você aprovar antes."
         ),
     },
     {
@@ -47,11 +44,47 @@ PERGUNTAS_FREQUENTES = [
     },
 ]
 
+MUDANCAS_POR_SETOR = [
+    {
+        "setor": "Oficina mecânica",
+        "antes": "Orçamento passado por telefone, cliente que some sem responder e ordem de serviço anotada no papel.",
+        "depois": [
+            "O orçamento vai pelo WhatsApp e o cliente aprova por um link.",
+            "O cliente acompanha o andamento do carro pelo celular, sem precisar ligar.",
+            "Você vê o lucro de cada ordem de serviço, já descontado o custo das peças.",
+        ],
+    },
+    {
+        "setor": "Locadora de veículos",
+        "antes": "Contrato em planilha, carro parado sem ninguém perceber e cobrança feita de memória.",
+        "depois": [
+            "Contrato, caução e devolução registrados no mesmo lugar.",
+            "A disponibilidade da frota aparece na hora, carro por carro.",
+            "Agenda de cobranças e inadimplência separada por dias de atraso.",
+        ],
+    },
+    {
+        "setor": "Transportadora",
+        "antes": "Checklist em papel que ninguém confere, avaria descoberta na estrada e diesel sem controle.",
+        "depois": [
+            "O motorista faz o checklist no celular, com foto, antes de sair.",
+            "Quando aparece avaria, o gestor recebe um e-mail com as fotos.",
+            "Consumo de cada caminhão em km/L e previsão de quantos dias o tanque ainda dura.",
+        ],
+    },
+]
+
+SISTEMAS_EM_PRODUCAO = [
+    {"sistema": "Oficina Gest", "uso": "Ordens de serviço, orçamentos e estoque, em duas oficinas"},
+    {"sistema": "FROTAINVEST", "uso": "Repasse a investidores de veículos de locadora"},
+    {"sistema": "Aluga Fácil", "uso": "Contratos, cobrança e frota de locadora de veículos"},
+]
+
 NEGOCIO = {
-    "nome": "Leandro — Desenvolvedor de Sistemas de Gestão",
+    "nome": "lop.system — Sistemas de gestão sob medida, por Leandro Lopes",
     "descricao": (
-        "Desenvolvimento de sistemas de gestão sob medida para transportadoras, oficinas mecânicas, "
-        "locadoras de veículos e equipes de vendas."
+        "Desenvolvimento de sistemas de gestão sob medida para transportadoras, oficinas mecânicas "
+        "e locadoras de veículos."
     ),
     "site": "https://lopsystem.com.br",
     "email": "leandro10lopesbaln@gmail.com",

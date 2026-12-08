@@ -1,0 +1,6 @@
+<div class="space-y-xs {{ campo.css_classes }}">
+<label class="text-body-sm font-medium text-ink" for="{{ campo.id_for_label }}">{{ rotulo|default:campo.label }}</label>
+{{ campo }}
+{% if dica %}<p class="font-sans text-caption text-ink-dim">{{ dica }}</p>{% endif %}
+{% if campo.errors %}<p class="erro-campo font-sans text-caption text-error" id="erro-{{ campo.name }}">{{ campo.errors.0 }}</p>{% endif %}
+</div>

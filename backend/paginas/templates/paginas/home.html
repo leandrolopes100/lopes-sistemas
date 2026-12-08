@@ -1,28 +1,31 @@
 {% load static %}<!DOCTYPE html>
 
-<html class="scroll-smooth" lang="pt-BR"><head>
+<html class="motion-safe:scroll-smooth" lang="pt-BR"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Leandro — Dev. | Sistemas sob Medida para sua Operação</title>
+<meta content="#0F1B2D" name="theme-color"/>
+<title>lop.system | Sistemas de gestão sob medida — Leandro Lopes</title>
 <meta content="Eu entendo como o seu negócio funciona, transformo seus processos em uma solução, desenvolvo o sistema, coloco no ar e continuo ao seu lado no suporte." name="description"/>
-<link href="data:," rel="icon"/>
+<link href="{% static 'paginas/img/marca/favicon.svg' %}" rel="icon" type="image/svg+xml"/>
+<link href="{% static 'paginas/img/marca/favicon-32.png' %}" rel="icon" sizes="32x32" type="image/png"/>
+<link href="{% static 'paginas/img/marca/favicon-180.png' %}" rel="apple-touch-icon"/>
 <link href="https://lopsystem.com.br/" rel="canonical"/>
 <meta content="website" property="og:type"/>
-<meta content="Leandro — Dev." property="og:site_name"/>
+<meta content="lop.system" property="og:site_name"/>
 <meta content="https://lopsystem.com.br/" property="og:url"/>
-<meta content="Leandro — Dev. | Sistemas sob Medida para sua Operação" property="og:title"/>
+<meta content="lop.system | Sistemas de gestão sob medida — Leandro Lopes" property="og:title"/>
 <meta content="Eu entendo como o seu negócio funciona, transformo seus processos em uma solução, desenvolvo o sistema, coloco no ar e continuo ao seu lado no suporte." property="og:description"/>
 <meta content="https://lopsystem.com.br{% static 'paginas/img/og-image.png' %}" property="og:image"/>
-<meta content="Hero do site: 'Sistemas feitos para o jeito que seu negócio realmente trabalha.'" property="og:image:alt"/>
+<meta content="Logo lop.system e a frase 'Sistemas feitos para o jeito que seu negócio realmente trabalha.'" property="og:image:alt"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="pt_BR" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Leandro — Dev. | Sistemas sob Medida para sua Operação" name="twitter:title"/>
+<meta content="lop.system | Sistemas de gestão sob medida — Leandro Lopes" name="twitter:title"/>
 <meta content="Eu entendo como o seu negócio funciona, transformo seus processos em uma solução, desenvolvo o sistema, coloco no ar e continuo ao seu lado no suporte." name="twitter:description"/>
 <meta content="https://lopsystem.com.br{% static 'paginas/img/og-image.png' %}" name="twitter:image"/>
 <link href="{% static 'paginas/css/app.css' %}" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <script type="application/ld+json">{{ dados_estruturados }}</script>
 </head>
 <body class="bg-paper text-ink font-sans antialiased">
@@ -32,21 +35,21 @@
 <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m0 0-6.2-6.2M19 12l-6.2 6.2"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.75"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5v13M5.5 12h13"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3.6h3.1l1.5 3.9-2 1.4a12.4 12.4 0 0 0 6.1 6.1l1.4-2 3.9 1.5v3.1a1.9 1.9 0 0 1-2 1.9A16.6 16.6 0 0 1 4.5 5.6a1.9 1.9 0 0 1 1.9-2Z"/></symbol>
+<symbol id="i-estrela" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="m12 3.4 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.8l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8Z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.4s6.9-5.7 6.9-11.2a6.9 6.9 0 1 0-13.8 0c0 5.5 6.9 11.2 6.9 11.2Z"/><circle cx="12" cy="10.1" r="2.6"/></symbol>
 </svg>
 
 <!-- Barra de utilidades -->
-<div class="bg-ink text-paper">
+<div class="bg-ink text-paper border-b border-paper/10">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2">
-<p class="font-mono text-caption text-paper/60 hidden md:block">Porto Alegre — RS · Atendimento em todo o Brasil</p>
+<p class="text-caption text-paper/60 hidden md:block">Porto Alegre — RS · Atendimento em todo o Brasil</p>
 <div class="flex items-center gap-5 ml-auto">
-<a class="inline-flex items-center gap-1.5 font-mono text-caption text-paper/80 hover:text-paper transition-colors" href="https://wa.me/5551983355915" rel="noopener" target="_blank">
+<a class="inline-flex items-center gap-1.5 text-caption text-paper/80 hover:text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="https://wa.me/5551983355915" rel="noopener" target="_blank">
 <svg aria-hidden="true" class="w-[15px] h-[15px] shrink-0"><use href="#i-chat"/></svg>(51) 98335-5915
 </a>
-<a class="hidden sm:inline-flex items-center gap-1.5 font-mono text-caption text-paper/80 hover:text-paper transition-colors" href="mailto:leandro10lopesbaln@gmail.com">
+<a class="hidden sm:inline-flex items-center gap-1.5 text-caption text-paper/80 hover:text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="mailto:leandro10lopesbaln@gmail.com">
 <svg aria-hidden="true" class="w-[15px] h-[15px] shrink-0"><use href="#i-mail"/></svg>leandro10lopesbaln@gmail.com
 </a>
 </div>
@@ -55,106 +58,115 @@
 
 <!-- Nav -->
 <div class="sticky top-0 z-50" id="topo-fixo">
-<header class="w-full bg-ink/95 backdrop-blur-md border-b border-paper/15 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 transition-all" id="nav-bar">
-<a class="flex items-center" href="#">
-<span class="font-display text-[17px] font-semibold text-paper">Leandro — Dev.</span>
+<header class="w-full bg-ink/95 backdrop-blur-md border-b border-paper/10 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 transition-[padding,box-shadow] duration-200 ease-out" id="nav-bar">
+<a class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#">
+<img alt="lop.system" class="h-[26px] md:h-[30px] w-auto" height="68" src="{% static 'paginas/img/marca/logo-negativo.svg' %}" width="420"/>
+<span class="hidden xl:inline text-caption text-paper/55 border-l border-paper/20 pl-3">por Leandro Lopes</span>
 </a>
 <nav class="hidden md:flex items-center gap-9">
-<a class="text-body-sm text-paper/70 hover:text-paper transition-colors" href="#projects">Sistemas</a>
-<a class="text-body-sm text-paper/70 hover:text-paper transition-colors" href="#tech">Stack</a>
-<a class="text-body-sm text-paper/70 hover:text-paper transition-colors" href="#diferenciais">Diferenciais</a>
-<a class="text-body-sm text-paper/70 hover:text-paper transition-colors" href="#faq">Perguntas</a>
-<a class="text-body-sm text-paper/70 hover:text-paper transition-colors" href="#contact">Contato</a>
+<a class="text-body-sm text-paper/70 hover:text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#projects">Sistemas</a>
+{% if avaliacao_destaque %}<a class="hidden lg:inline text-body-sm text-paper/70 hover:text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#avaliacoes">Avaliações</a>{% endif %}
+<a class="text-body-sm text-paper/70 hover:text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#faq">Perguntas</a>
+<a class="text-body-sm text-paper/70 hover:text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#contact">Contato</a>
 </nav>
 <div class="flex items-center gap-3">
-<a class="hidden sm:inline-flex items-center justify-center gap-2 bg-stamp text-white px-5 py-2.5 rounded text-body-sm font-medium shadow-sm hover:bg-stamp-deep active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper" href="#contact">Iniciar projeto</a>
-<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu" class="md:hidden border border-paper/25 p-2 text-paper rounded hover:border-stamp-light hover:text-stamp-light active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp-light/50" id="menu-toggle" type="button">
+<a class="hidden sm:inline-flex items-center justify-center gap-2 bg-marca text-ink px-5 py-2.5 rounded text-body-sm font-semibold hover:bg-marca-claro active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink" href="#contact">Iniciar projeto</a>
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu" class="md:hidden border border-paper/25 p-2 text-paper rounded hover:border-marca hover:text-marca active:scale-[0.98] transition-[border-color,color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60" id="menu-toggle" type="button">
 <svg aria-hidden="true" class="w-[22px] h-[22px] block" id="icone-menu"><use href="#i-menu"/></svg><svg aria-hidden="true" class="w-[22px] h-[22px] hidden" id="icone-fechar"><use href="#i-close"/></svg>
 </button>
 </div>
 </header>
-<div class="bg-ink border-b border-paper/15 md:hidden hidden" id="mobile-menu">
-<nav class="flex flex-col px-margin-mobile py-md">
-<a class="text-body-md text-paper/70 hover:text-paper transition-colors py-3 border-b border-paper/15" href="#projects">Sistemas</a>
-<a class="text-body-md text-paper/70 hover:text-paper transition-colors py-3 border-b border-paper/15" href="#tech">Stack</a>
-<a class="text-body-md text-paper/70 hover:text-paper transition-colors py-3 border-b border-paper/15" href="#diferenciais">Diferenciais</a>
-<a class="text-body-md text-paper/70 hover:text-paper transition-colors py-3 border-b border-paper/15" href="#faq">Perguntas</a>
-<a class="text-body-md text-paper/70 hover:text-paper transition-colors py-3" href="#contact">Contato</a>
-<a class="mt-md inline-flex items-center justify-center gap-2 bg-stamp text-white px-5 py-3.5 rounded text-body-sm text-center font-medium shadow-sm active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp/40" href="#contact">Iniciar projeto</a>
+<div class="md:hidden grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-out" id="mobile-menu">
+<div class="overflow-hidden">
+<nav class="bg-ink border-b border-paper/10 flex flex-col px-margin-mobile py-md" id="mobile-nav" inert>
+<a class="text-body-md text-paper/70 hover:text-paper transition-colors py-3 border-b border-paper/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#projects">Sistemas</a>
+{% if avaliacao_destaque %}<a class="text-body-md text-paper/70 hover:text-paper transition-colors py-3 border-b border-paper/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#avaliacoes">Avaliações</a>{% endif %}
+<a class="text-body-md text-paper/70 hover:text-paper transition-colors py-3 border-b border-paper/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#faq">Perguntas</a>
+<a class="text-body-md text-paper/70 hover:text-paper transition-colors py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#contact">Contato</a>
+<a class="mt-md inline-flex items-center justify-center gap-2 bg-marca text-ink px-5 py-3.5 rounded text-body-sm text-center font-semibold active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60" href="#contact">Iniciar projeto</a>
 </nav>
+</div>
 </div>
 </div>
 
 <!-- Hero -->
-<section class="relative hero-texture pt-xl pb-xl md:pt-[104px] md:pb-[104px] overflow-hidden bg-ink">
-<div class="container mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
-<div class="space-y-md max-w-5xl" data-reveal>
-<span class="font-mono text-eyebrow uppercase tracking-widest text-stamp-light">Desenvolvimento de sistemas de gestão</span>
-<h1 class="font-display text-display-mobile md:text-display-lg text-paper max-w-4xl">
-                    Sistemas feitos para o jeito que seu negócio <span class="text-stamp-light">realmente</span> trabalha.
+<section class="bg-ink pt-xl md:pt-[96px] pb-lg md:pb-xl">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="max-w-4xl space-y-md">
+<p class="text-body-sm text-paper/60">Sistemas de gestão sob medida para transportadoras, oficinas mecânicas e locadoras de veículos</p>
+<h1 class="font-display text-display-mobile md:text-display-lg text-paper">
+                    Sistemas feitos para o jeito que seu negócio realmente trabalha.
                 </h1>
 <p class="font-sans text-body-lg text-paper/70 max-w-2xl">
-                    Do controle de frota ao faturamento e comissionamento, eu construo cada sistema sob medida para a rotina real da sua empresa — sem telas genéricas, sem processos que não existem.
+                    Controle de frota, ordens de serviço, contratos de locação, checklist de veículos e abastecimento. Eu desenvolvo o sistema a partir da rotina que a sua empresa já tem.
                 </p>
-<div class="flex flex-wrap gap-md pt-base">
-<a class="inline-flex items-center justify-center gap-2 bg-stamp text-white px-7 py-4 rounded text-body-sm font-medium shadow-sm hover:bg-stamp-deep active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ink" href="#projects">
-                        Ver sistemas entregues
-                        <svg aria-hidden="true" class="w-[18px] h-[18px] shrink-0"><use href="#i-arrow"/></svg>
-</a>
-<a class="inline-flex items-center justify-center gap-2 border border-paper/30 text-paper px-7 py-4 rounded text-body-sm font-medium hover:border-stamp-light hover:text-stamp-light hover:bg-white/[0.06] active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp-light/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ink" href="https://wa.me/5551983355915" rel="noopener" target="_blank">
+<div class="flex flex-wrap items-center gap-x-lg gap-y-md pt-base">
+<a class="inline-flex items-center justify-center gap-2 bg-marca text-ink px-7 py-4 rounded text-body-sm font-semibold hover:bg-marca-claro active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink" href="https://wa.me/5551983355915" rel="noopener" target="_blank">
 <svg aria-hidden="true" class="w-[18px] h-[18px] shrink-0"><use href="#i-chat"/></svg>
                         Falar no WhatsApp
                     </a>
+<a class="group inline-flex items-center gap-2 text-body-sm font-medium text-paper hover:text-marca transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#projects">
+                        Ver sistemas entregues
+                        <svg aria-hidden="true" class="w-[18px] h-[18px] shrink-0 group-hover:translate-x-1 transition-transform"><use href="#i-arrow"/></svg>
+</a>
 </div>
-<div class="flex flex-wrap items-center gap-x-md gap-y-2 pt-sm border-t border-paper/15">
-<span class="font-mono text-eyebrow uppercase tracking-widest text-paper/45">Setores atendidos</span>
-<span class="font-sans text-body-sm text-paper/75">Transportadoras · Oficinas mecânicas · Locadoras · Equipes de vendas</span>
 </div>
+
+<div class="mt-xl pt-md border-t border-paper/15">
+<p class="text-body-sm text-paper/60">No ar hoje, em uso por clientes</p>
+<ul class="mt-sm grid grid-cols-1 md:grid-cols-3 gap-x-lg gap-y-sm">
+{% for item in sistemas_em_producao %}
+<li class="flex items-baseline gap-2 min-w-0">
+<span aria-hidden="true" class="barra text-[15px]"></span>
+<div class="min-w-0">
+<span class="block font-display text-[19px] font-semibold text-paper">{{ item.sistema }}</span>
+<span class="block text-caption text-paper/60">{{ item.uso }}</span>
+</div>
+</li>
+{% endfor %}
+</ul>
 </div>
 </div>
 </section>
 
 <!-- Bloco de confiança -->
-<section class="py-xl bg-surface-muted/60 border-y border-line">
+<section class="py-xl bg-surface-muted/60 border-b border-line">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="max-w-2xl" data-reveal>
-<span class="font-mono text-eyebrow uppercase tracking-widest text-stamp">Quem constrói</span>
-<h2 class="font-display text-headline-lg text-ink mt-xs">Desenvolvedor, não revenda de software.</h2>
-</div>
+<h2 class="titulo-secao font-display text-headline-lg text-ink max-w-2xl"><span aria-hidden="true" class="barra"></span><span>Quem desenvolve é quem atende.</span></h2>
 <div class="mt-lg grid lg:grid-cols-[1fr_1.15fr] gap-lg lg:gap-xl">
-<div data-reveal>
-<p class="font-mono text-eyebrow uppercase tracking-widest text-ink-dim">Como funciona</p>
+<div>
+<h3 class="text-body-sm font-semibold text-ink-dim">Como funciona</h3>
 <ol class="mt-sm border-t border-line">
 <li class="flex gap-md py-md border-b border-line">
-<span class="font-mono text-body-sm font-semibold text-stamp shrink-0 pt-0.5">01</span>
+<span class="marcador-passo shrink-0">01</span>
 <div>
-<h3 class="font-display text-headline-sm text-ink">Diagnóstico da operação</h3>
+<h4 class="font-display text-headline-sm text-ink">Diagnóstico da operação</h4>
 <p class="font-sans text-body-sm text-ink-dim mt-1">Eu escuto como sua empresa trabalha hoje e mapeio o que está travando. Essa etapa não tem custo.</p>
 </div>
 </li>
 <li class="flex gap-md py-md border-b border-line">
-<span class="font-mono text-body-sm font-semibold text-stamp shrink-0 pt-0.5">02</span>
+<span class="marcador-passo shrink-0">02</span>
 <div>
-<h3 class="font-display text-headline-sm text-ink">Desenvolvimento sob medida</h3>
+<h4 class="font-display text-headline-sm text-ink">Desenvolvimento sob medida</h4>
 <p class="font-sans text-body-sm text-ink-dim mt-1">Preço e prazo fechados antes da primeira linha de código. Você acompanha o sistema tomando forma.</p>
 </div>
 </li>
 <li class="flex gap-md py-md border-b border-line">
-<span class="font-mono text-body-sm font-semibold text-stamp shrink-0 pt-0.5">03</span>
+<span class="marcador-passo shrink-0">03</span>
 <div>
-<h3 class="font-display text-headline-sm text-ink">Sistema no ar, com suporte</h3>
+<h4 class="font-display text-headline-sm text-ink">Sistema no ar, com suporte</h4>
 <p class="font-sans text-body-sm text-ink-dim mt-1">Eu coloco em produção, acompanho os primeiros dias de uso e o suporte continua sendo direto comigo.</p>
 </div>
 </li>
 </ol>
 </div>
-<div class="flex flex-col h-full gap-md" data-reveal>
+<div class="flex flex-col h-full gap-md">
 <p class="font-sans text-body-lg text-ink-dim">Eu entendo como o seu negócio funciona, transformo seus processos em uma solução, desenvolvo o sistema, coloco no ar e continuo ao seu lado no suporte.</p>
 <p class="font-sans text-body-md text-ink-dim">Você fala diretamente com quem desenvolveu o sistema. Sem intermediários. Sem revendedores. Sem ficar perdido em uma central de atendimento.</p>
 <p class="font-sans text-body-md text-ink-dim">Cada sistema é desenvolvido para a realidade da sua empresa.</p>
 <p class="font-sans text-body-md text-ink-dim">Do primeiro processo ao código em produção, a tecnologia é construída para resolver problemas reais e tornar sua operação mais eficiente.</p>
 <div class="pt-sm border-t border-line space-y-1 mt-auto">
-<p class="font-mono text-eyebrow uppercase tracking-widest text-ink-dim">Base e atendimento</p>
+<p class="text-body-sm font-semibold text-ink-dim">Base e atendimento</p>
 <p class="font-sans text-body-md text-ink font-medium">Porto Alegre — RS</p>
 <p class="font-sans text-body-sm text-ink-dim">Atendimento remoto em todo o Brasil</p>
 </div>
@@ -163,133 +175,139 @@
 </div>
 </section>
 
-<!-- Portfolio Section -->
+<!-- Sistemas -->
 <section class="py-xl bg-paper" id="projects">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="mb-lg space-y-xs max-w-2xl">
-<span class="font-mono text-eyebrow uppercase tracking-widest text-stamp">Casos reais</span>
-<h2 class="font-display text-headline-lg text-ink mt-xs">Sistemas em operação</h2>
-<p class="font-sans text-body-md text-ink-dim mt-xs">Projetos que eu construí para operações reais — não telas de demonstração.</p>
+<div class="max-w-2xl">
+<h2 class="titulo-secao font-display text-headline-lg text-ink"><span aria-hidden="true" class="barra"></span><span>Sistemas em operação</span></h2>
+<p class="font-sans text-body-md text-ink-dim mt-sm">Sistemas que eu desenvolvi e que estão em uso.</p>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="mt-lg border-t border-line">
 {% for projeto in projetos %}
-<div class="group h-full flex flex-col bg-surface border border-line rounded overflow-hidden hover:border-ink-faint transition-colors duration-200">
-<div class="aspect-[4/3] overflow-hidden bg-surface-muted relative shrink-0">
+<article class="grid md:grid-cols-[260px_1fr] lg:grid-cols-[360px_1fr_auto] gap-md lg:gap-lg py-md md:py-lg border-b border-line items-start">
+<div class="aspect-[16/10] overflow-hidden rounded-sm bg-ink">
 <img alt="{{ projeto.texto_alternativo|default:projeto.titulo }}" class="w-full h-full object-cover" loading="lazy" src="{{ projeto.imagem.url }}"/>
 </div>
-<div class="p-md space-y-xs flex flex-col flex-1">
-<span class="inline-block font-mono text-caption font-medium uppercase tracking-wide text-stamp bg-stamp-dim px-2.5 py-1 rounded-sm self-start">{{ projeto.categoria }}</span>
-<h3 class="font-display text-headline-sm text-ink pt-1">{{ projeto.titulo }}</h3>
-<p class="font-sans text-body-sm text-ink-dim line-clamp-3">{{ projeto.descricao }}</p>
-<a class="inline-flex items-center gap-1 text-body-sm text-stamp pt-xs font-medium mt-auto hover:text-stamp-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp/40 rounded-sm w-fit" href="?projeto={{ projeto.pk }}#contact">
-                            Perguntar sobre este projeto <svg aria-hidden="true" class="group-hover:translate-x-1 transition-transform w-[16px] h-[16px] shrink-0"><use href="#i-arrow"/></svg>
+<div class="min-w-0">
+<p class="text-caption font-medium text-ink-dim">{{ projeto.categoria }}</p>
+<h3 class="font-display text-[24px] leading-[1.2] font-semibold text-ink mt-1">{{ projeto.titulo }}</h3>
+<p class="font-sans text-body-sm text-ink-dim mt-sm max-w-2xl">{{ projeto.descricao }}</p>
+</div>
+<a class="group inline-flex items-center gap-1 text-body-sm text-stamp font-medium hover:text-stamp-deep md:col-start-2 lg:col-start-auto lg:pt-1 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp/40 rounded-sm w-fit" href="?projeto={{ projeto.pk }}#contact">
+                        Perguntar sobre este sistema <svg aria-hidden="true" class="group-hover:translate-x-1 transition-transform w-[16px] h-[16px] shrink-0"><use href="#i-arrow"/></svg>
 </a>
-</div>
-</div>
+</article>
 {% endfor %}
 </div>
-<div class="flex justify-center mt-lg">
-<a class="inline-flex items-center justify-center gap-2 border border-paper/30 text-paper px-7 py-4 rounded text-body-sm font-medium hover:border-stamp-light hover:text-stamp-light hover:bg-white/[0.06] active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp-light/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ink" href="https://wa.me/5551983355915" rel="noopener" target="_blank">
-<svg aria-hidden="true" class="w-[18px] h-[18px] shrink-0"><use href="#i-chat"/></svg>
-                    Perguntar sobre outros sistemas
-                </a>
-</div>
+<p class="mt-lg font-sans text-body-sm text-ink-dim">
+                Procura algo que não está na lista?
+                <a class="group inline-flex items-center gap-1 text-stamp font-medium hover:text-stamp-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp/40 rounded-sm" href="https://wa.me/5551983355915" rel="noopener" target="_blank">Pergunte no WhatsApp <svg aria-hidden="true" class="group-hover:translate-x-1 transition-transform w-[16px] h-[16px] shrink-0"><use href="#i-arrow"/></svg></a>
+</p>
 </div>
 </section>
 
-<!-- Tech Stack Section -->
-<section class="py-xl bg-surface-muted/60 border-y border-line" id="tech">
+<!-- O que muda no dia a dia -->
+<section class="py-xl bg-surface-muted/60 border-y border-line" id="dia-a-dia">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="mb-lg space-y-xs max-w-2xl">
-<span class="font-mono text-eyebrow uppercase tracking-widest text-stamp">Stack técnica</span>
-<h2 class="font-display text-headline-lg text-ink mt-xs">Tecnologias que eu uso</h2>
-<p class="font-sans text-body-md text-ink-dim mt-xs">Do código à infraestrutura: as ferramentas que domino para colocar seu sistema no ar com segurança e desempenho.</p>
+<div class="max-w-2xl">
+<h2 class="titulo-secao font-display text-headline-lg text-ink"><span aria-hidden="true" class="barra"></span><span>O que muda no dia a dia</span></h2>
+<p class="font-sans text-body-md text-ink-dim mt-sm">Como a rotina fica depois que o sistema entra, em cada tipo de empresa que eu atendo.</p>
 </div>
-<div class="bg-surface border border-line rounded divide-y divide-line">
-{% regroup tecnologias by grupo as grupos_de_tecnologia %}
-{% for grupo in grupos_de_tecnologia %}
-<div class="grid sm:grid-cols-[200px_1fr] gap-x-md gap-y-xs p-md">
-<p class="font-mono text-eyebrow uppercase tracking-widest text-stamp sm:pt-1">{{ grupo.grouper|default:"Outras" }}</p>
-<ul class="flex flex-wrap gap-x-md gap-y-2">
-{% for tecnologia in grupo.list %}
-<li class="font-sans text-body-md text-ink">{{ tecnologia.nome }}</li>
+<div class="mt-lg border-t border-line">
+<div aria-hidden="true" class="hidden lg:grid lg:grid-cols-[220px_1fr_1.25fr] gap-lg py-sm border-b border-line">
+<span></span>
+<span class="text-body-sm font-semibold text-ink-dim">Antes</span>
+<span class="text-body-sm font-semibold text-ink-dim">Com o sistema</span>
+</div>
+{% for item in mudancas_por_setor %}
+<div class="grid lg:grid-cols-[220px_1fr_1.25fr] gap-x-lg gap-y-sm py-md lg:py-lg border-b border-line">
+<h3 class="font-display text-[22px] leading-[1.25] font-semibold text-ink">{{ item.setor }}</h3>
+<div>
+<p class="lg:hidden text-caption font-semibold text-ink-dim">Antes</p>
+<p class="font-sans text-body-md text-ink-dim">{{ item.antes }}</p>
+</div>
+<div>
+<p class="lg:hidden text-caption font-semibold text-ink-dim mb-1">Com o sistema</p>
+<ul class="space-y-2">
+{% for linha in item.depois %}
+<li class="flex items-baseline gap-2 font-sans text-body-md text-ink"><span aria-hidden="true" class="barra text-[14px]"></span><span>{{ linha }}</span></li>
 {% endfor %}
 </ul>
 </div>
+</div>
 {% endfor %}
 </div>
 </div>
 </section>
 
-<!-- Diferenciais Section -->
-<section class="py-xl bg-paper" id="diferenciais">
+{% if avaliacao_destaque %}
+<!-- Avaliações -->
+<section class="py-xl bg-paper" id="avaliacoes">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="mb-lg space-y-xs max-w-2xl">
-<span class="font-mono text-eyebrow uppercase tracking-widest text-stamp">Por que trabalhar comigo</span>
-<h2 class="font-display text-headline-lg text-ink mt-xs">Você não precisa entender de tecnologia.</h2>
-<p class="font-sans text-body-md text-ink-dim mt-xs">Eu cuido da parte técnica. Você só sente a operação ficar mais simples.</p>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-line">
-<div class="p-lg space-y-2 border-r border-b border-line">
-<span class="font-mono text-eyebrow text-ink-dim">Nº 01</span>
-<h3 class="font-display text-headline-sm text-ink">Suporte direto</h3>
-<p class="font-sans text-body-sm text-ink-dim">Você fala direto comigo, que construí o seu sistema — sem central de atendimento, sem protocolo.</p>
-</div>
-<div class="p-lg space-y-2 border-r border-b border-line">
-<span class="font-mono text-eyebrow text-ink-dim">Nº 02</span>
-<h3 class="font-display text-headline-sm text-ink">Do seu jeito</h3>
-<p class="font-sans text-body-sm text-ink-dim">Cada tela é pensada pra sua rotina. Se o seu processo não existe em nenhum sistema pronto, eu construo do zero.</p>
-</div>
-<div class="p-lg space-y-2 border-r border-b border-line">
-<span class="font-mono text-eyebrow text-ink-dim">Nº 03</span>
-<h3 class="font-display text-headline-sm text-ink">Sem letra miúda</h3>
-<p class="font-sans text-body-sm text-ink-dim">Preço combinado antes de começar. Sem taxa por usuário, sem surpresa na fatura.</p>
-</div>
-<div class="p-lg space-y-2 border-r border-b border-line">
-<span class="font-mono text-eyebrow text-ink-dim">Nº 04</span>
-<h3 class="font-display text-headline-sm text-ink">No ar rápido</h3>
-<p class="font-sans text-body-sm text-ink-dim">Sem trâmite de meses. Do primeiro papo ao sistema funcionando, no prazo combinado.</p>
+<div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-md">
+<h2 class="titulo-secao font-display text-headline-lg text-ink max-w-2xl"><span aria-hidden="true" class="barra"></span><span>O que dizem os gestores que usam os sistemas.</span></h2>
+<div class="flex items-center gap-sm shrink-0">
+<span class="font-display text-data-lg text-ink tabular-nums">{{ resumo_avaliacoes.media|floatformat:1 }}</span>
+<p class="inline-flex items-center gap-1.5 text-caption text-ink-dim">
+<svg aria-hidden="true" class="w-[16px] h-[16px] text-marca shrink-0"><use href="#i-estrela"/></svg>
+                        de 5 · {{ resumo_avaliacoes.total }} avaliaç{{ resumo_avaliacoes.total|pluralize:"ão,ões" }}
+                    </p>
 </div>
 </div>
+
+<div class="mt-lg grid gap-lg {% if avaliacoes %} lg:grid-cols-[1.15fr_1fr] lg:gap-xl {% endif %}">
+<figure class="flex flex-col {% if not avaliacoes %} max-w-3xl {% endif %}">
+{% include "paginas/_estrelas.html" with avaliacao=avaliacao_destaque tamanho="w-[20px] h-[20px]" %}
+<blockquote class="mt-md font-display text-[24px] md:text-[30px] leading-[1.3] font-medium text-ink">
+<span aria-hidden="true" class="text-marca">“</span>{{ avaliacao_destaque.comentario }}<span aria-hidden="true" class="text-marca">”</span>
+</blockquote>
+<figcaption class="mt-lg pt-md border-t border-line">
+{% include "paginas/_assinatura_avaliacao.html" with avaliacao=avaliacao_destaque %}
+</figcaption>
+</figure>
+
+{% if avaliacoes %}
+<ul class="border-t border-line divide-y divide-line lg:border-t-0 lg:border-l lg:pl-xl">
+{% for avaliacao in avaliacoes %}
+<li class="py-md {% if forloop.first %} lg:pt-0 {% endif %}">
+<figure>
+{% include "paginas/_estrelas.html" with tamanho="w-[15px] h-[15px]" %}
+<blockquote class="mt-sm font-sans text-body-md text-ink">“{{ avaliacao.comentario }}”</blockquote>
+<figcaption class="mt-sm">
+{% include "paginas/_assinatura_avaliacao.html" %}
+</figcaption>
+</figure>
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+</div>
+
+<p class="mt-lg font-sans text-body-sm text-ink-dim">
+                Usa um dos meus sistemas?
+                <a class="group inline-flex items-center gap-1 text-stamp font-medium hover:text-stamp-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp/40 rounded-sm" href="{% url 'paginas:avaliar' %}">Deixe sua avaliação <svg aria-hidden="true" class="group-hover:translate-x-1 transition-transform w-[16px] h-[16px] shrink-0"><use href="#i-arrow"/></svg></a>
+</p>
 </div>
 </section>
+{% endif %}
 
 <!-- FAQ -->
-<section class="py-xl bg-surface-muted/60 border-y border-line" id="faq">
+<section class="py-xl {% if avaliacao_destaque %} bg-surface-muted/60 border-y {% else %} bg-paper border-b {% endif %} border-line" id="faq">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop grid lg:grid-cols-2 gap-xl items-start">
 <div class="lg:sticky lg:top-32">
-<span class="font-mono text-eyebrow uppercase tracking-widest text-stamp">Perguntas frequentes</span>
-<h2 class="font-display text-headline-lg text-ink mt-xs">Tire suas dúvidas antes de começar.</h2>
-<p class="font-sans text-body-md text-ink-dim mt-xs">Se a sua dúvida não estiver aqui, é só chamar — eu respondo direto, sem enrolação.</p>
-<ul class="mt-lg space-y-3">
-<li class="flex items-start gap-3">
-<svg aria-hidden="true" class="text-stamp shrink-0 w-[20px] h-[20px] shrink-0"><use href="#i-check"/></svg>
-<span class="font-sans text-body-sm text-ink-dim">Diagnóstico inicial sem custo</span>
-</li>
-<li class="flex items-start gap-3">
-<svg aria-hidden="true" class="text-stamp shrink-0 w-[20px] h-[20px] shrink-0"><use href="#i-check"/></svg>
-<span class="font-sans text-body-sm text-ink-dim">Preço e prazo fechados antes de começar</span>
-</li>
-<li class="flex items-start gap-3">
-<svg aria-hidden="true" class="text-stamp shrink-0 w-[20px] h-[20px] shrink-0"><use href="#i-check"/></svg>
-<span class="font-sans text-body-sm text-ink-dim">Suporte direto com quem constrói</span>
-</li>
-<li class="flex items-start gap-3">
-<svg aria-hidden="true" class="text-stamp shrink-0 w-[20px] h-[20px] shrink-0"><use href="#i-check"/></svg>
-<span class="font-sans text-body-sm text-ink-dim">Sem contrato de fidelidade</span>
-</li>
-</ul>
+<h2 class="titulo-secao font-display text-headline-lg text-ink"><span aria-hidden="true" class="barra"></span><span>Tire suas dúvidas antes de começar.</span></h2>
+<p class="font-sans text-body-md text-ink-dim mt-sm">Se a sua dúvida não estiver aqui, me chama no WhatsApp.</p>
 </div>
 <div class="border-t border-line divide-y divide-line" id="faq-list">
 {% for item in perguntas %}
 <div class="faq-item">
-<button aria-controls="faq-resposta-{{ forloop.counter }}" aria-expanded="false" class="faq-pergunta w-full flex items-center justify-between gap-4 py-5 text-left" id="faq-pergunta-{{ forloop.counter }}" type="button">
+<button aria-controls="faq-resposta-{{ forloop.counter }}" aria-expanded="false" class="faq-pergunta w-full flex items-center justify-between gap-4 py-5 text-left hover:text-stamp active:scale-[0.99] transition-[color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp/40 rounded-sm" id="faq-pergunta-{{ forloop.counter }}" type="button">
 <span class="font-display text-headline-sm text-ink">{{ item.pergunta }}</span>
 <svg aria-hidden="true" class="faq-icone text-stamp shrink-0 transition-transform duration-300 w-[22px] h-[22px]"><use href="#i-plus"/></svg>
 </button>
 <div class="faq-resposta grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out" id="faq-resposta-{{ forloop.counter }}" role="region">
 <div class="overflow-hidden">
-<p class="font-sans text-body-sm text-ink-dim pb-5 pr-8">{{ item.resposta }}</p>
+<p class="faq-texto font-sans text-body-sm text-ink-dim pb-5 pr-8">{{ item.resposta }}</p>
 </div>
 </div>
 </div>
@@ -299,18 +317,18 @@
 </section>
 
 <!-- CTA central -->
-<section class="py-lg bg-stamp">
+<section class="py-lg bg-ink">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop flex flex-col lg:flex-row items-center justify-between gap-md text-center lg:text-left">
 <div>
-<h2 class="font-display text-headline-lg text-white">Ainda tem dúvida se dá pra automatizar o seu processo?</h2>
-<p class="font-sans text-body-md text-white/80 mt-xs">Me chama e me conta como funciona hoje. Eu respondo com um diagnóstico, não com um roteiro de vendas.</p>
+<h2 class="font-display text-headline-lg text-paper">Ainda tem dúvida se dá pra automatizar o seu processo?</h2>
+<p class="font-sans text-body-md text-paper/70 mt-xs">Me conta como funciona hoje e eu te digo, sem compromisso, o que dá para colocar em sistema.</p>
 </div>
 <div class="flex flex-col sm:flex-row gap-sm shrink-0 w-full sm:w-auto">
-<a class="inline-flex items-center justify-center gap-2 bg-white text-stamp px-7 py-4 rounded text-body-sm font-semibold shadow-sm hover:bg-paper active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-stamp" href="https://wa.me/5551983355915" rel="noopener" target="_blank">
+<a class="inline-flex items-center justify-center gap-2 bg-marca text-ink px-7 py-4 rounded text-body-sm font-semibold hover:bg-marca-claro active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink" href="https://wa.me/5551983355915" rel="noopener" target="_blank">
 <svg aria-hidden="true" class="w-[18px] h-[18px] shrink-0"><use href="#i-chat"/></svg>
                     Chamar no WhatsApp
                 </a>
-<a class="inline-flex items-center justify-center gap-2 border border-white/60 text-white px-7 py-4 rounded text-body-sm font-medium hover:bg-white/10 active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-stamp" href="tel:+5551983355915">
+<a class="inline-flex items-center justify-center gap-2 border border-paper/30 text-paper px-7 py-4 rounded text-body-sm font-medium hover:border-marca hover:text-marca active:scale-[0.98] transition-[border-color,color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink" href="tel:+5551983355915">
 <svg aria-hidden="true" class="w-[18px] h-[18px] shrink-0"><use href="#i-phone"/></svg>
                     (51) 98335-5915
                 </a>
@@ -318,63 +336,66 @@
 </div>
 </section>
 
-<!-- Contact Section -->
+<!-- Contato -->
 <section class="py-xl bg-paper" id="contact">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
 <div class="grid lg:grid-cols-2 gap-xl">
 <div class="space-y-lg">
-<div class="space-y-base">
-<span class="font-mono text-eyebrow uppercase tracking-widest text-stamp">Iniciar projeto</span>
-<h2 class="font-display text-headline-lg text-ink mt-xs">Sua operação, em sistema.</h2>
-<p class="font-sans text-body-lg text-ink-dim mt-xs">Conte o que trava sua operação hoje. Eu respondo com um diagnóstico técnico, não com um roteiro de vendas.</p>
+<div>
+<h2 class="titulo-secao font-display text-headline-lg text-ink"><span aria-hidden="true" class="barra"></span><span>Me conte como a sua operação funciona hoje.</span></h2>
+<p class="font-sans text-body-lg text-ink-dim mt-sm">Conte o que mais toma tempo da sua equipe hoje. Eu leio cada mensagem e respondo pessoalmente.</p>
 </div>
 <div class="space-y-md border-t border-line pt-md">
 <div>
-<p class="font-mono text-eyebrow uppercase tracking-widest text-ink-dim">E-mail</p>
-<a class="font-sans text-body-md text-ink font-medium mt-1 hover:text-stamp transition-colors block" href="mailto:leandro10lopesbaln@gmail.com">leandro10lopesbaln@gmail.com</a>
+<p class="text-body-sm font-semibold text-ink-dim">E-mail</p>
+<a class="font-sans text-body-md text-ink font-medium mt-1 hover:text-stamp transition-colors block break-all" href="mailto:leandro10lopesbaln@gmail.com">leandro10lopesbaln@gmail.com</a>
 </div>
 <div>
-<p class="font-mono text-eyebrow uppercase tracking-widest text-ink-dim">Telefone / WhatsApp</p>
+<p class="text-body-sm font-semibold text-ink-dim">Telefone / WhatsApp</p>
 <a class="font-sans text-body-md text-ink font-medium mt-1 hover:text-stamp transition-colors block" href="https://wa.me/5551983355915" rel="noopener" target="_blank">+55 (51) 98335-5915</a>
 </div>
 <div>
-<p class="font-mono text-eyebrow uppercase tracking-widest text-ink-dim">Base</p>
+<p class="text-body-sm font-semibold text-ink-dim">Base</p>
 <p class="font-sans text-body-md text-ink font-medium mt-1">Porto Alegre — RS</p>
 <p class="font-sans text-body-sm text-ink-dim">Atendimento remoto em todo o Brasil</p>
 </div>
 </div>
 </div>
-<div class="bg-surface border border-line p-lg rounded shadow-sm">
+<div class="bg-surface border border-line p-md sm:p-lg rounded">
 {% if messages %}
 <div class="mb-md space-y-xs">
 {% for message in messages %}
-<div class="border-l-2 {% if message.tags == 'success' %}border-success{% else %}border-error{% endif %} bg-surface-muted px-3 py-2 font-sans text-body-sm text-ink rounded-r">{{ message }}</div>
+<div class="mensagem-retorno border-l-2 {% if message.tags == 'success' %}border-success{% else %}border-error{% endif %} bg-surface-muted px-3 py-2 font-sans text-body-sm text-ink rounded-r">{{ message }}</div>
 {% endfor %}
 </div>
 {% endif %}
-<form class="space-y-md" method="post">
+<form class="space-y-md" method="post" id="form-contato">
 {% csrf_token %}
 <div aria-hidden="true" class="hidden">{{ formulario.site }}</div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
-<div class="space-y-xs">
-<label class="font-mono text-eyebrow uppercase tracking-widest text-ink-dim" for="{{ formulario.nome.id_for_label }}">Nome</label>
+<div class="space-y-xs{% if "nome" in campos_preenchidos %} campo-destacado{% endif %} {{ formulario.nome.css_classes }}">
+<label class="text-body-sm font-medium text-ink" for="{{ formulario.nome.id_for_label }}">Nome</label>
 {{ formulario.nome }}
+{% if formulario.nome.errors %}<p class="erro-campo font-sans text-caption text-error" id="erro-nome">{{ formulario.nome.errors.0 }}</p>{% endif %}
 </div>
-<div class="space-y-xs">
-<label class="font-mono text-eyebrow uppercase tracking-widest text-ink-dim" for="{{ formulario.email.id_for_label }}">E-mail</label>
+<div class="space-y-xs{% if "email" in campos_preenchidos %} campo-destacado{% endif %} {{ formulario.email.css_classes }}">
+<label class="text-body-sm font-medium text-ink" for="{{ formulario.email.id_for_label }}">E-mail</label>
 {{ formulario.email }}
+{% if formulario.email.errors %}<p class="erro-campo font-sans text-caption text-error" id="erro-email">{{ formulario.email.errors.0 }}</p>{% endif %}
 </div>
 </div>
-<div class="space-y-xs">
-<label class="font-mono text-eyebrow uppercase tracking-widest text-ink-dim" for="{{ formulario.assunto.id_for_label }}">Assunto</label>
+<div class="space-y-xs{% if "assunto" in campos_preenchidos %} campo-destacado{% endif %} {{ formulario.assunto.css_classes }}">
+<label class="text-body-sm font-medium text-ink" for="{{ formulario.assunto.id_for_label }}">Assunto</label>
 {{ formulario.assunto }}
+{% if formulario.assunto.errors %}<p class="erro-campo font-sans text-caption text-error" id="erro-assunto">{{ formulario.assunto.errors.0 }}</p>{% endif %}
 </div>
-<div class="space-y-xs">
-<label class="font-mono text-eyebrow uppercase tracking-widest text-ink-dim" for="{{ formulario.mensagem.id_for_label }}">Mensagem</label>
+<div class="space-y-xs{% if "mensagem" in campos_preenchidos %} campo-destacado{% endif %} {{ formulario.mensagem.css_classes }}">
+<label class="text-body-sm font-medium text-ink" for="{{ formulario.mensagem.id_for_label }}">Mensagem</label>
 {{ formulario.mensagem }}
+{% if formulario.mensagem.errors %}<p class="erro-campo font-sans text-caption text-error" id="erro-mensagem">{{ formulario.mensagem.errors.0 }}</p>{% endif %}
 </div>
-<button class="w-full inline-flex items-center justify-center gap-2 bg-stamp text-white py-4 rounded text-body-sm font-medium shadow-sm hover:bg-stamp-deep active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface" type="submit">
-                            Enviar mensagem <svg aria-hidden="true" class="w-[18px] h-[18px] shrink-0"><use href="#i-arrow"/></svg>
+<button class="w-full inline-flex items-center justify-center gap-2 bg-ink text-paper py-4 rounded text-body-sm font-semibold hover:bg-ink-soft active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-70 disabled:cursor-not-allowed" type="submit" id="btn-enviar">
+<span id="btn-enviar-rotulo">Enviar mensagem</span> <svg aria-hidden="true" class="w-[18px] h-[18px] shrink-0 text-marca"><use href="#i-arrow"/></svg>
 </button>
 </form>
 </div>
@@ -382,13 +403,13 @@
 </div>
 </section>
 
-<!-- Footer -->
+<!-- Rodapé -->
 <footer class="bg-ink text-paper w-full">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop py-xl grid grid-cols-2 lg:grid-cols-4 gap-lg">
 
 <div class="col-span-2 lg:col-span-1 space-y-md">
-<span class="font-display text-[17px] text-paper font-semibold block">Leandro — Dev.</span>
-<p class="font-sans text-body-sm text-paper/60 max-w-xs">Desenvolvimento de sistemas de gestão sob medida para transportadoras, oficinas, locadoras e equipes de vendas.</p>
+<img alt="lop.system" class="h-[28px] w-auto" height="68" loading="lazy" src="{% static 'paginas/img/marca/logo-negativo.svg' %}" width="420"/>
+<p class="font-sans text-body-sm text-paper/60 max-w-xs">Sistemas de gestão sob medida para transportadoras, oficinas mecânicas e locadoras de veículos. Desenvolvidos e mantidos por Leandro Lopes.</p>
 <div class="flex items-center gap-3">
 <a aria-label="LinkedIn de Leandro Lopes" class="inline-flex items-center justify-center w-9 h-9 border border-paper/20 rounded text-paper/70 hover:text-paper hover:border-paper/50 transition-colors" href="https://www.linkedin.com/in/leandro-lopes-b708b2150/" rel="noopener" target="_blank">
 <svg aria-hidden="true" fill="currentColor" height="17" viewBox="0 0 24 24" width="17"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13M7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0"></path></svg>
@@ -400,32 +421,28 @@
 </div>
 
 <div class="space-y-sm">
-<p class="font-mono text-eyebrow uppercase tracking-widest text-paper/45">Navegação</p>
+<p class="text-body-sm font-semibold text-paper/55">Navegação</p>
 <nav class="flex flex-col gap-2.5">
-<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit" href="#projects">Sistemas</a>
-<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit" href="#tech">Stack técnica</a>
-<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit" href="#diferenciais">Diferenciais</a>
-<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit" href="#faq">Perguntas frequentes</a>
-<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit" href="#contact">Contato</a>
+<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#projects">Sistemas</a>
+{% if avaliacao_destaque %}<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#avaliacoes">Avaliações</a>{% endif %}
+<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#faq">Perguntas frequentes</a>
+<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#contact">Contato</a>
 </nav>
 </div>
 
 <div class="space-y-sm">
-<p class="font-mono text-eyebrow uppercase tracking-widest text-paper/45">Soluções</p>
-<nav class="flex flex-col gap-2.5">
-<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit" href="#contact">Sistemas de gestão sob medida</a>
-<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit" href="#contact">Automações e integrações</a>
-<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit" href="#contact">Dashboards e relatórios</a>
-<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit" href="#projects">Gestão de frota</a>
-<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit" href="#projects">Oficina mecânica</a>
-<a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit" href="#projects">Comissionamento de vendas</a>
-</nav>
+<p class="text-body-sm font-semibold text-paper/55">Para quem eu faço</p>
+<ul class="flex flex-col gap-2.5">
+{% for item in mudancas_por_setor %}
+<li class="flex"><a class="font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#dia-a-dia">{{ item.setor }}</a></li>
+{% endfor %}
+</ul>
 </div>
 
-<div class="space-y-sm">
-<p class="font-mono text-eyebrow uppercase tracking-widest text-paper/45">Contato</p>
+<div class="col-span-2 lg:col-span-1 space-y-sm">
+<p class="text-body-sm font-semibold text-paper/55">Contato</p>
 <div class="flex flex-col gap-2.5">
-<a class="inline-flex items-start gap-2 font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit" href="https://wa.me/5551983355915" rel="noopener" target="_blank">
+<a class="inline-flex items-start gap-2 font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="https://wa.me/5551983355915" rel="noopener" target="_blank">
 <svg aria-hidden="true" class="mt-0.5 w-[17px] h-[17px] shrink-0"><use href="#i-chat"/></svg>+55 (51) 98335-5915
 </a>
 <a class="inline-flex items-start gap-2 font-sans text-body-sm text-paper/70 hover:text-paper transition-colors w-fit break-all" href="mailto:leandro10lopesbaln@gmail.com">
@@ -441,7 +458,9 @@
 </div>
 <div class="border-t border-paper/15">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop py-md flex flex-col sm:flex-row items-center justify-between gap-2">
-<p class="font-mono text-caption text-paper/50">© 2026 Leandro — Desenvolvedor de Sistemas de Gestão. Todos os direitos reservados.</p>
+<div class="space-y-1 text-center sm:text-left">
+<p class="text-caption text-paper/50">© 2026 lop.system · Leandro Lopes</p>
+</div>
 <p class="font-mono text-caption text-paper/50">lopsystem.com.br</p>
 </div>
 </div>
@@ -453,44 +472,53 @@
 </a>
 
 <script>
+        const consultaMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
-                const alvo = document.querySelector(this.getAttribute('href'));
+                const destino = this.getAttribute('href');
+                if (destino === '#') return;
+                const alvo = document.querySelector(destino);
                 if (!alvo) return;
                 e.preventDefault();
-                alvo.scrollIntoView({ behavior: 'smooth' });
+                alvo.scrollIntoView({ behavior: consultaMotion.matches ? 'auto' : 'smooth' });
             });
         });
 
         const bar = document.getElementById('nav-bar');
+        let aguardandoFrame = false;
         window.addEventListener('scroll', () => {
-            bar.classList.toggle('shadow-sm', window.scrollY > 40);
-            bar.classList.toggle('py-3', window.scrollY > 40);
-            bar.classList.toggle('py-4', window.scrollY <= 40);
-        });
+            if (aguardandoFrame) return;
+            aguardandoFrame = true;
+            requestAnimationFrame(() => {
+                const compacto = window.scrollY > 40;
+                bar.classList.toggle('shadow-sm', compacto);
+                bar.classList.toggle('py-3', compacto);
+                bar.classList.toggle('py-4', !compacto);
+                aguardandoFrame = false;
+            });
+        }, { passive: true });
 
         const menuToggle = document.getElementById('menu-toggle');
         const iconeMenu = document.getElementById('icone-menu');
         const iconeFechar = document.getElementById('icone-fechar');
         const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNav = document.getElementById('mobile-nav');
         function mostrarIconeMenu(aberto) {
             iconeMenu.classList.toggle('hidden', aberto);
             iconeFechar.classList.toggle('hidden', !aberto);
         }
-        function closeMobileMenu() {
-            mobileMenu.classList.add('hidden');
-            menuToggle.setAttribute('aria-expanded', 'false');
-            mostrarIconeMenu(false);
+        function aplicarEstadoMenu(aberto) {
+            mobileMenu.classList.toggle('grid-rows-[1fr]', aberto);
+            mobileMenu.classList.toggle('grid-rows-[0fr]', !aberto);
+            mobileNav.inert = !aberto;
+            menuToggle.setAttribute('aria-expanded', String(aberto));
+            mostrarIconeMenu(aberto);
         }
         menuToggle.addEventListener('click', () => {
-            const isOpen = !mobileMenu.classList.contains('hidden');
-            mobileMenu.classList.toggle('hidden');
-            menuToggle.setAttribute('aria-expanded', String(!isOpen));
-            mostrarIconeMenu(!isOpen);
+            aplicarEstadoMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
         });
-        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobileMenu));
-
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => aplicarEstadoMenu(false)));
 
         const faqItems = document.querySelectorAll('.faq-item');
         faqItems.forEach(item => {
@@ -501,30 +529,25 @@
                 const abrindo = pergunta.getAttribute('aria-expanded') !== 'true';
                 faqItems.forEach(outro => {
                     outro.querySelector('.faq-pergunta').setAttribute('aria-expanded', 'false');
-                    outro.querySelector('.faq-resposta').classList.remove('grid-rows-[1fr]');
+                    outro.querySelector('.faq-resposta').classList.remove('grid-rows-[1fr]', 'faq-aberta');
                     outro.querySelector('.faq-resposta').classList.add('grid-rows-[0fr]');
                     outro.querySelector('.faq-icone').classList.remove('rotate-45');
                 });
                 if (abrindo) {
                     pergunta.setAttribute('aria-expanded', 'true');
                     resposta.classList.remove('grid-rows-[0fr]');
-                    resposta.classList.add('grid-rows-[1fr]');
+                    resposta.classList.add('grid-rows-[1fr]', 'faq-aberta');
                     icone.classList.add('rotate-45');
                 }
             });
         });
 
-        if (!reduceMotion && 'IntersectionObserver' in window) {
-            document.documentElement.classList.add('js-reveal');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15 });
-            document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
-        }
+        const formContato = document.getElementById('form-contato');
+        formContato.addEventListener('submit', () => {
+            const botao = document.getElementById('btn-enviar');
+            if (botao.disabled) return;
+            botao.disabled = true;
+            document.getElementById('btn-enviar-rotulo').textContent = 'Enviando...';
+        });
     </script>
 </body></html>

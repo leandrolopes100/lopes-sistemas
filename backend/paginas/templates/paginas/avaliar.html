@@ -1,0 +1,125 @@
+{% load static %}<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#0F1B2D" name="theme-color"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>Avaliar sistema | lop.system</title>
+<link href="{% static 'paginas/img/marca/favicon.svg' %}" rel="icon" type="image/svg+xml"/>
+<link href="{% static 'paginas/img/marca/favicon-32.png' %}" rel="icon" sizes="32x32" type="image/png"/>
+<link href="{% static 'paginas/img/marca/favicon-180.png' %}" rel="apple-touch-icon"/>
+<link href="{% static 'paginas/css/app.css' %}" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-paper text-ink font-sans antialiased min-h-screen flex flex-col">
+<svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m0 0-6.2-6.2M19 12l-6.2 6.2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.75"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></symbol>
+<symbol id="i-estrela" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="m12 3.4 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.8l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8Z"/></symbol>
+</svg>
+
+<header class="bg-ink border-b border-paper/15">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop py-4 flex items-center justify-between gap-md">
+<a class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="{% url 'paginas:inicio' %}"><img alt="lop.system" class="h-[26px] md:h-[30px] w-auto" height="68" src="{% static 'paginas/img/marca/logo-negativo.svg' %}" width="420"/></a>
+<a class="text-body-sm text-paper/70 hover:text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="{% url 'paginas:inicio' %}">Voltar ao site</a>
+</div>
+</header>
+
+<main class="flex-1 py-xl">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop grid lg:grid-cols-[1fr_1.25fr] gap-lg lg:gap-xl items-start">
+
+<div class="space-y-md lg:sticky lg:top-lg">
+<h1 class="titulo-secao font-display text-headline-lg text-ink"><span aria-hidden="true" class="barra"></span><span>Como está sendo usar o sistema no dia a dia?</span></h1>
+<p class="font-sans text-body-md text-ink-dim">Sua opinião ajuda outras empresas a entenderem como o trabalho funciona na prática — e me mostra o que melhorar.</p>
+<ul class="pt-sm border-t border-line space-y-3">
+<li class="flex items-start gap-3">
+<svg aria-hidden="true" class="text-stamp shrink-0 w-[20px] h-[20px]"><use href="#i-check"/></svg>
+<span class="font-sans text-body-sm text-ink-dim">Toda avaliação é conferida antes de ir para o site.</span>
+</li>
+<li class="flex items-start gap-3">
+<svg aria-hidden="true" class="text-stamp shrink-0 w-[20px] h-[20px]"><use href="#i-check"/></svg>
+<span class="font-sans text-body-sm text-ink-dim">Seu e-mail nunca é publicado.</span>
+</li>
+<li class="flex items-start gap-3">
+<svg aria-hidden="true" class="text-stamp shrink-0 w-[20px] h-[20px]"><use href="#i-check"/></svg>
+<span class="font-sans text-body-sm text-ink-dim">No site aparecem só o seu nome, cargo, empresa e o comentário — por exemplo: <strong class="font-medium text-ink">Rafael</strong>, Gestor · R2 Rent.</span>
+</li>
+</ul>
+</div>
+
+<div class="bg-surface border border-line p-md md:p-lg rounded shadow-sm">
+{% if enviada %}
+<div class="py-md text-center space-y-sm">
+<svg aria-hidden="true" class="mx-auto text-success w-[44px] h-[44px]"><use href="#i-check"/></svg>
+<h2 class="font-display text-headline-md text-ink">Avaliação recebida. Obrigado!</h2>
+<p class="font-sans text-body-sm text-ink-dim max-w-md mx-auto">Ela vai para o site assim que for conferida. Se precisar de qualquer coisa no sistema, é só me chamar.</p>
+<a class="inline-flex items-center gap-1 text-body-sm text-stamp font-medium pt-xs hover:text-stamp-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stamp/40 rounded-sm" href="{% url 'paginas:inicio' %}">Ir para o site <svg aria-hidden="true" class="w-[16px] h-[16px] shrink-0"><use href="#i-arrow"/></svg></a>
+</div>
+{% else %}
+{% if messages %}
+<div class="mb-md space-y-xs">
+{% for message in messages %}
+<div class="mensagem-retorno border-l-2 {% if message.tags == 'success' %}border-success{% else %}border-error{% endif %} bg-surface-muted px-3 py-2 font-sans text-body-sm text-ink rounded-r">{{ message }}</div>
+{% endfor %}
+</div>
+{% endif %}
+<form class="space-y-md" id="form-avaliacao" method="post" novalidate>
+{% csrf_token %}
+<div aria-hidden="true" class="hidden">{{ formulario.site }}</div>
+
+<fieldset class="space-y-xs {{ formulario.nota.css_classes }}">
+<legend class="text-body-sm font-medium text-ink">Sua nota</legend>
+<div class="seletor-nota pt-1">
+{% for opcao in formulario.nota %}{{ opcao.tag }}<label for="{{ opcao.id_for_label }}"><svg aria-hidden="true"><use href="#i-estrela"/></svg><span class="sr-only">{{ opcao.choice_label }}</span></label>{% endfor %}
+</div>
+{% if formulario.nota.errors %}<p class="erro-campo font-sans text-caption text-error" id="erro-nota">{{ formulario.nota.errors.0 }}</p>{% endif %}
+</fieldset>
+
+{% include "paginas/_campo.html" with campo=formulario.comentario rotulo="Comentário" dica="Até 600 caracteres. Vale contar o que mudou na rotina depois do sistema." %}
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+{% include "paginas/_campo.html" with campo=formulario.nome rotulo="Nome" %}
+{% include "paginas/_campo.html" with campo=formulario.cargo rotulo="Cargo" %}
+{% include "paginas/_campo.html" with campo=formulario.empresa rotulo="Empresa" %}
+{% include "paginas/_campo.html" with campo=formulario.projeto rotulo="Sistema que você usa" %}
+</div>
+
+{% include "paginas/_campo.html" with campo=formulario.email rotulo="E-mail" dica="Não aparece no site. Uso só para confirmar que a avaliação é sua." %}
+
+<div class="{{ formulario.autorizou_publicacao.css_classes }}">
+<label class="flex items-start gap-3 cursor-pointer" for="{{ formulario.autorizou_publicacao.id_for_label }}">
+{{ formulario.autorizou_publicacao }}
+<span class="font-sans text-body-sm text-ink-dim">{{ formulario.autorizou_publicacao.label }}</span>
+</label>
+{% if formulario.autorizou_publicacao.errors %}<p class="erro-campo mt-xs font-sans text-caption text-error" id="erro-autorizou_publicacao">{{ formulario.autorizou_publicacao.errors.0 }}</p>{% endif %}
+</div>
+
+<button class="w-full inline-flex items-center justify-center gap-2 bg-ink text-paper py-4 rounded text-body-sm font-semibold hover:bg-ink-soft active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-70 disabled:cursor-not-allowed" id="btn-avaliar" type="submit">
+<span id="btn-avaliar-rotulo">Enviar avaliação</span> <svg aria-hidden="true" class="w-[18px] h-[18px] shrink-0 text-marca"><use href="#i-arrow"/></svg>
+</button>
+</form>
+{% endif %}
+</div>
+
+</div>
+</main>
+
+<footer class="bg-ink">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop py-md flex flex-col sm:flex-row items-center justify-between gap-2">
+<p class="text-caption text-paper/50">© 2026 lop.system · Leandro Lopes</p>
+<p class="font-mono text-caption text-paper/50">lopsystem.com.br</p>
+</div>
+</footer>
+
+{% if not enviada %}
+<script>
+        document.getElementById('form-avaliacao').addEventListener('submit', () => {
+            const botao = document.getElementById('btn-avaliar');
+            if (botao.disabled) return;
+            botao.disabled = true;
+            document.getElementById('btn-avaliar-rotulo').textContent = 'Enviando...';
+        });
+    </script>
+{% endif %}
+</body></html>
