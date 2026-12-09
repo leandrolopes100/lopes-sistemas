@@ -26,7 +26,7 @@
 <meta content="https://lopsystem.com.br{% static 'paginas/img/og-image.png' %}" name="twitter:image"/>
 <link href="{% static 'paginas/css/app.css' %}" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<script type="application/ld+json">{{ dados_estruturados }}</script>
+<script nonce="{{ csp_nonce }}" type="application/ld+json">{{ dados_estruturados }}</script>
 </head>
 <body class="bg-paper text-ink font-sans antialiased">
 <svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
@@ -41,7 +41,6 @@
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.4s6.9-5.7 6.9-11.2a6.9 6.9 0 1 0-13.8 0c0 5.5 6.9 11.2 6.9 11.2Z"/><circle cx="12" cy="10.1" r="2.6"/></symbol>
 </svg>
 
-<!-- Barra de utilidades -->
 <div class="bg-ink text-paper border-b border-paper/10">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2">
 <p class="text-caption text-paper/60 hidden md:block">Porto Alegre — RS · Atendimento em todo o Brasil</p>
@@ -56,7 +55,6 @@
 </div>
 </div>
 
-<!-- Nav -->
 <div class="sticky top-0 z-50" id="topo-fixo">
 <header class="w-full bg-ink/95 backdrop-blur-md border-b border-paper/10 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 transition-[padding,box-shadow] duration-200 ease-out" id="nav-bar">
 <a class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca/60 rounded-sm" href="#">
@@ -89,7 +87,6 @@
 </div>
 </div>
 
-<!-- Hero -->
 <section class="bg-ink pt-xl md:pt-[96px] pb-lg md:pb-xl">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
 <div class="max-w-4xl space-y-md">
@@ -129,7 +126,6 @@
 </div>
 </section>
 
-<!-- Bloco de confiança -->
 <section class="py-xl bg-surface-muted/60 border-b border-line">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
 <h2 class="titulo-secao font-display text-headline-lg text-ink max-w-2xl"><span aria-hidden="true" class="barra"></span><span>Quem desenvolve é quem atende.</span></h2>
@@ -175,7 +171,6 @@
 </div>
 </section>
 
-<!-- Sistemas -->
 <section class="py-xl bg-paper" id="projects">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
 <div class="max-w-2xl">
@@ -206,7 +201,6 @@
 </div>
 </section>
 
-<!-- O que muda no dia a dia -->
 <section class="py-xl bg-surface-muted/60 border-y border-line" id="dia-a-dia">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
 <div class="max-w-2xl">
@@ -241,7 +235,6 @@
 </section>
 
 {% if avaliacao_destaque %}
-<!-- Avaliações -->
 <section class="py-xl bg-paper" id="avaliacoes">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
 <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-md">
@@ -291,7 +284,6 @@
 </section>
 {% endif %}
 
-<!-- FAQ -->
 <section class="py-xl {% if avaliacao_destaque %} bg-surface-muted/60 border-y {% else %} bg-paper border-b {% endif %} border-line" id="faq">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop grid lg:grid-cols-2 gap-xl items-start">
 <div class="lg:sticky lg:top-32">
@@ -316,7 +308,6 @@
 </div>
 </section>
 
-<!-- CTA central -->
 <section class="py-lg bg-ink">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop flex flex-col lg:flex-row items-center justify-between gap-md text-center lg:text-left">
 <div>
@@ -336,7 +327,6 @@
 </div>
 </section>
 
-<!-- Contato -->
 <section class="py-xl bg-paper" id="contact">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
 <div class="grid lg:grid-cols-2 gap-xl">
@@ -403,7 +393,6 @@
 </div>
 </section>
 
-<!-- Rodapé -->
 <footer class="bg-ink text-paper w-full">
 <div class="container mx-auto px-margin-mobile md:px-margin-desktop py-xl grid grid-cols-2 lg:grid-cols-4 gap-lg">
 
@@ -471,7 +460,7 @@
 <span class="rotulo">WhatsApp</span>
 </a>
 
-<script>
+<script nonce="{{ csp_nonce }}">
         const consultaMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {

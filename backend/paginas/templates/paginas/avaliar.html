@@ -113,7 +113,7 @@
 </footer>
 
 {% if not enviada %}
-<script>
+<script nonce="{{ csp_nonce }}">
         document.getElementById('form-avaliacao').addEventListener('submit', () => {
             const botao = document.getElementById('btn-avaliar');
             if (botao.disabled) return;
